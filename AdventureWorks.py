@@ -29,6 +29,7 @@ cresc_mens = cresc_mens.sort_values(by=['ID Loja', 'Mes'])
 #cresc_mens['Crescimento (%)'] = cresc_mens.groupby('ID Loja')['No. Venda'].pct_change().mul(100)
 
 
+#Gráfico, em linha, do crescimento mensal em vendas
 cresc_mens.loc[cresc_mens['ID Loja'] == 199].plot.line(
     ax=ax[2],
     title = 'Crescimento mensal da melhor loja',
@@ -36,8 +37,6 @@ cresc_mens.loc[cresc_mens['ID Loja'] == 199].plot.line(
     x = 'Mes',
     y= 'Quantidade'
 )
-
-
 ax[2].set_xlabel('Meses')
 ax[2].set_ylabel('Quantidade de vendas')
 
@@ -45,17 +44,19 @@ roi_loja.plot.bar(ax=ax[3], x='ID Loja', y='roi')
 ax[3].set_xlabel('Loja')
 ax[3].set_ylabel('Roi (%)')
 
+#Gráfico, em barra, de lucro por semestre.
 venda_sem.groupby('semestre')['Lucro'].sum().plot.bar(ax=ax[4], title = 'Lucro por Semestre', x = 'semestre', y = 'Lucro')
 ax[4].set_xticks(range(0, 3))
 ax[4].set_xlabel('Semestre')
 ax[4].set_ylabel('Lucro(Milhão)')
 
 
-
+#Gráfico, em barra horizontal, dos produtos mais vendidos. 
 df.groupby('Produto')['Quantidade'].sum().plot.barh(ax=ax[0], title = 'Produtos  mais vendidos')
 ax[0].set_ylabel('Produtos')
 ax[0].set_xlabel('Quantidade')
 
+#Gráfico, em barra, das cores mais vendidas.
 df.groupby("Cor")['Quantidade'].sum().plot.bar(ax=ax[1], title = 'Quantidade de vendas por Cor')
 ax[1].set_xlabel ('Cores')
 ax[1].set_ylabel('Quantidade')
